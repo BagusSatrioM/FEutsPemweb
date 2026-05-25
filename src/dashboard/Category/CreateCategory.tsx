@@ -29,10 +29,8 @@ export default function CategoryCreate() {
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL}/categories`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ name: data.nama }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nama: data.nama }), // ✅ fix: 'name' → 'nama'
       });
 
       if (!response.ok) throw new Error("Gagal menambahkan category");
@@ -40,7 +38,6 @@ export default function CategoryCreate() {
       reset();
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
-
     } catch (error) {
       console.error(error);
       alert("Terjadi kesalahan, coba lagi");
@@ -64,7 +61,7 @@ export default function CategoryCreate() {
         className="border-4 border-black shadow-[6px_6px_0px_0px_#000] bg-white p-6 flex flex-col gap-4 max-w-md"
       >
         <InputText
-          label="New Category"
+          label="Nama Category"
           nama="nama"
           register={register}
           error={errors.nama?.message}

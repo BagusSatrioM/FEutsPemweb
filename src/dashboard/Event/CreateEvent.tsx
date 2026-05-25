@@ -9,18 +9,23 @@ import Textarea from "../../Components/UI/TextArea";
 import { useState } from "react";
 
 type FormData = {
-  pembicara: string;
   nama: string;
   category: string;
+  pembicara: string;
   date: string;
-  bio: string;
+  deskripsi: string;
+  lokasi: string;      // ✅ tambah
+  kapasitas: string;   // ✅ tambah
 };
+
 const schema = z.object({
   nama: z.string().min(1, "Nama harus diisi"),
-  pembicara: z.string().min(1, "Pembicara harus dipilih"),
   category: z.string().min(1, "Category harus dipilih"),
+  pembicara: z.string().min(1, "Pembicara harus dipilih"),
   date: z.string().min(1, "Tanggal harus diisi"),
-  bio: z.string().max(100, "Bio maksimal 100 karakter"),
+  deskripsi: z.string().max(500, "Deskripsi maksimal 500 karakter"),
+  lokasi: z.string().min(1, "Lokasi harus diisi"),                        // ✅ tambah
+  kapasitas: z.string().min(1, "Kapasitas harus diisi"),                  // ✅ tambah
 });
 
 export default function EventCreate() {
@@ -44,11 +49,13 @@ export default function EventCreate() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: data.nama,
+          nama: data.nama,                        // ✅ fix: 'name' → 'nama'
           categoryId: Number(data.category),
           pembicaraId: Number(data.pembicara),
           tanggal: data.date,
-          description: data.bio,
+          deskripsi: data.deskripsi,              // ✅ fix: 'description' → 'deskripsi'
+          lokasi: data.lokasi,                    // ✅ tambah
+          kapasitas: Number(data.kapasitas),      // ✅ tambah
         }),
       });
 
@@ -65,7 +72,7 @@ export default function EventCreate() {
 
   return (
     <div className="p-6">
-      <h2 className="text-2xl font-white uppercase tracking-tight border-b-4 border-black pb-4 mb-6">
+      <h2 className="text-2xl font-black uppercase tracking-tight border-b-4 border-black pb-4 mb-6">
         New Event
       </h2>
 
@@ -80,7 +87,7 @@ export default function EventCreate() {
         className="border-4 border-black shadow-[6px_6px_0px_0px_#000] bg-white p-6 flex flex-col gap-4 max-w-md"
       >
         <InputText
-          label="New Event"
+          label="Nama Event"
           nama="nama"
           register={register}
           error={errors.nama?.message}
@@ -110,18 +117,29 @@ export default function EventCreate() {
           setValue={setValue}
           error={errors.date?.message}
         />
-          <Textarea
-          label="Deskripsi Event"
-          nama="bio"
+        <InputText
+          label="Lokasi"
+          nama="lokasi"
           register={register}
-          error={errors.bio?.message}
+          error={errors.lokasi?.message}
         />
-
+        <InputText
+          label="Kapasitas"
+          nama="kapasitas"
+          register={register}
+          error={errors.kapasitas?.message}
+        />
+        <Textarea
+          label="Deskripsi Event"
+          nama="deskripsi"
+          register={register}
+          error={errors.deskripsi?.message}
+        />
         <Button
           label="Add"
-           type="submit"
+          type="submit"
           variant="primary"
-          className="bg-blue-500 text-black font-black uppercase border-2 border-black shadow-[3px_3px_0px_0px_#000] hover:bg-blue-400 hover:shadow-[5px_5px_0px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0px_0px_#000] transition-all"
+          className="bg-blue-500 text-white font-black uppercase border-2 border-black shadow-[3px_3px_0px_0px_#000] hover:bg-blue-400 hover:shadow-[5px_5px_0px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0px_0px_#000] transition-all"
         />
       </form>
     </div>

@@ -2,12 +2,12 @@ import { User, Hash, Users, Monitor, Building2, MapPin } from "lucide-react";
 
 export default function BiodataIndex() {
   const biodata = [
-    { label: "Nama Lengkap", value: "Gusti Rizqi Putra Hanif", icon: <User className="w-5 h-5" /> },
-    { label: "NIM", value: "24090066", icon: <Hash className="w-5 h-5" /> },
+    { label: "Nama Lengkap", value: "Bagus Satrio Mahardika", icon: <User className="w-5 h-5" /> },
+    { label: "NIM", value: "24090042", icon: <Hash className="w-5 h-5" /> },
     { label: "Kelas", value: "4B", icon: <Users className="w-5 h-5" /> },
     { label: "Program Studi", value: "D4 Teknik Informatika", icon: <Monitor className="w-5 h-5" /> },
     { label: "Fakultas", value: "Sekolah Vokasi", icon: <Building2 className="w-5 h-5" /> },
-    { label: "Alamat", value: "Desa Kluwut Kecamatan Bulakamba Kabupaten Brebes", icon: <MapPin className="w-5 h-5" /> },
+    { label: "Alamat", value: "Pemalang", icon: <MapPin className="w-5 h-5" /> },
   ];
 
   return (
@@ -33,15 +33,15 @@ export default function BiodataIndex() {
               <div className="absolute inset-0 bg-blue-500 border-4 border-black translate-x-2 translate-y-2 z-0" />
               <img
                 src="/img/foto profile.jpg"
-                alt="Foto Gusti Rizqi"
+                alt="Foto Profil"
                 className="relative z-10 w-48 h-48 object-cover border-4 border-black"
               />
             </div>
             <div className="text-center mt-2">
               <h2 className="font-black text-lg uppercase tracking-tight">
-                Gusti Rizqi Putra Hanif
+                Bagus Satrio Mahardika
               </h2>
-              <p className="text-sm font-bold text-gray-500 uppercase">24090066</p>
+              <p className="text-sm font-bold text-gray-500 uppercase">24090042</p>
             </div>
             <div className="flex flex-col gap-2 w-full">
               <div className="bg-blue-500 text-white font-black uppercase text-xs px-4 py-2 tracking-widest text-center border-2 border-black">

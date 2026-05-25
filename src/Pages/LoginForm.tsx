@@ -33,7 +33,7 @@ export default function LoginForm() {
     console.log("📝 Form submitted:", { email: data.email });
     
     if (
-      data.email === "gustirizqiputrah@gmail.com" &&
+      data.email === "bagussatriom" &&
       data.password === "password123"
     ) {
       console.log("✓ Kredensial benar, mulai login...");

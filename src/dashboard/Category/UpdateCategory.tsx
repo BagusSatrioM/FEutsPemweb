@@ -22,12 +22,11 @@ export default function CategoryUpdate() {
   const {
     register,
     handleSubmit,
-    setValue, 
+    setValue,
     formState: { errors },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
-
 
   useEffect(() => {
     const fetchCategory = async () => {
@@ -37,7 +36,7 @@ export default function CategoryUpdate() {
         );
         if (!response.ok) throw new Error("Gagal mengambil data");
         const data = await response.json();
-        setValue("nama", data.name); 
+        setValue("nama", data.nama); // ✅ fix: data.name → data.nama
       } catch (err) {
         console.error(err);
       } finally {
@@ -45,7 +44,7 @@ export default function CategoryUpdate() {
       }
     };
     fetchCategory();
-  }, [id]);
+  }, [id, setValue]);
 
   const onSubmit = async (data: FormData) => {
     try {
@@ -53,17 +52,15 @@ export default function CategoryUpdate() {
         `${import.meta.env.VITE_API_URL}/categories/${id}`,
         {
           method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ name: data.nama }),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nama: data.nama }), // ✅ fix: 'name' → 'nama'
         },
       );
 
       if (!response.ok) throw new Error("Gagal mengupdate category");
 
       setSuccess(true);
-      setTimeout(() => setSuccess(false), 3000); 
+      setTimeout(() => setSuccess(false), 3000);
     } catch (err) {
       console.error(err);
       alert("Terjadi kesalahan, coba lagi");
